@@ -5,29 +5,20 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Invictus Venture — SME &amp; Corporate Equity Advisory</title>
   <meta name="description" content="Specialist equity planning for SMEs, established businesses, and family-owned groups across Asia-Pacific. Partner-led since 2007.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Montserrat:ital,wght@0,700;0,800;0,900;1,500&amp;display=swap">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
 
-  <!-- ============ TOP BAR ============ -->
-  <div class="topbar">
-    <div class="shell topbar__inner">
-      <div class="topbar__left">
-        <a href="index.html" class="active">Invictus Venture</a>
-        <a href="services.html">Services</a>
-        <a href="team.html">Our Firm</a>
-      </div>
-      <div><a href="contact.html">Local offices ›</a></div>
-    </div>
-  </div>
-
   <!-- ============ HEADER ============ -->
   <header class="header">
     <div class="shell header__inner">
       <a class="header__brand" href="index.html" aria-label="Invictus Venture — Home">
-        <img src="assets/invictus-logo.png" alt="Invictus Venture">
+        <img src="assets/web/invictus-logo-white.webp" alt="Invictus Venture" width="480" height="169">
       </a>
       <nav class="header__nav" aria-label="Primary">
         <a href="index.html" class="active">Home</a>
@@ -36,83 +27,111 @@
         <a href="news.html">News</a>
         <a href="contact.html">Contact</a>
       </nav>
-      <a href="contact.html" class="btn btn--ghost sm header__cta">Get Valuated</a>
+      <a href="contact.html" class="btn btn--gold sm header__cta">Book Now</a>
     </div>
   </header>
 
-  <!-- ============ HERO — BlackRock style with image on right ============ -->
+  <!-- ============ HERO ============ -->
   <section class="hero">
+    <div class="hero__image">
+      <div class="img-slot dark">
+        <img src="assets/web/skyscrapers-from-low-angle-view-1280.webp" srcset="assets/web/skyscrapers-from-low-angle-view-640.webp 640w, assets/web/skyscrapers-from-low-angle-view-1280.webp 1280w, assets/web/skyscrapers-from-low-angle-view-1920.webp 1920w" sizes="100vw" width="1280" height="853" alt="" fetchpriority="high">
+      </div>
+    </div>
     <div class="shell hero__inner">
       <div class="hero__content">
-        <div class="hero__eyebrow">EQUITY PLANNING · ESTABLISHED 2007</div>
-        <h1 class="hero__title">An equity planning firm for SMEs and corporate groups across Asia-Pacific.</h1>
+        <div><span class="chip">Equity planning · Established 2007</span></div>
+        <h1 class="hero__title">An equity planning firm for <span class="gold">SMEs and corporate groups</span> across Asia-Pacific.</h1>
         <p class="hero__lede">
           Invictus Venture provides specialist <strong>equity planning and corporate advisory</strong> to SMEs, established businesses, and family-owned groups. We help private companies structure ownership the way listed companies do — credibly, sustainably, and in a way that survives the diligence room.
         </p>
         <div class="hero__ctas">
-          <a class="btn btn--gold lg" href="contact.html">Book a Discovery Call <span class="arrow">›</span></a>
+          <a class="btn btn--gold lg" href="contact.html">Book a Discovery Call <span class="arrow">→</span></a>
           <a class="btn btn--ghost-inverse lg" href="services.html">View Our Service</a>
         </div>
       </div>
-      <div class="hero__image">
-        <div class="img-slot dark">
-          <img src="assets/skyscrapers-from-low-angle-view.jpg" alt="Index Hero Image">
-        </div>
+
+      <div class="hero-card">
+        <h2 class="hero-card__title">What do you most want to solve?</h2>
+        <a class="hero-card__opt" href="contact.html?focus=a#brief">Equity and roles between partners <span aria-hidden="true">→</span></a>
+        <a class="hero-card__opt" href="contact.html?focus=b#brief">Bringing in investors <span aria-hidden="true">→</span></a>
+        <a class="hero-card__opt" href="contact.html?focus=c#brief">Retaining key staff with equity <span aria-hidden="true">→</span></a>
+        <a class="hero-card__opt" href="contact.html?focus=d#brief">Employee share option scheme (ESOS) <span aria-hidden="true">→</span></a>
+        <a class="hero-card__opt" href="contact.html?focus=e#brief">Family succession and transition <span aria-hidden="true">→</span></a>
+        <p class="hero-card__note">Pick one. You’ll leave your contact details next.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ TWO FEATURE CARDS — BlackRock style ============ -->
+  <!-- ============ BY THE NUMBERS — overlaps the hero ============ -->
+  <section class="proof">
+    <div class="shell">
+      <div class="proof__card">
+        <div class="section-header section-header--center">
+          <div class="eyebrow">By the Numbers</div>
+          <h2 class="section-title">A small firm, focused on one discipline.</h2>
+        </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat__value">18+</div>
+          <div class="stat__label">Years of practice</div>
+          <div class="stat__sub">Founded in Kuala Lumpur, 2007</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">100%</div>
+          <div class="stat__label">Partner-led engagements</div>
+          <div class="stat__sub">No associate handovers</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">5</div>
+          <div class="stat__label">Equity-planning pillars</div>
+          <div class="stat__sub">Co-Founder · Investor · Talent · ESOS · Family</div>
+        </div>
+        <div class="stat">
+          <div class="stat__value">3</div>
+          <div class="stat__label">Industries we serve most</div>
+          <div class="stat__sub">F&amp;B · Retail · Manufacturing — and more</div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMMON PROBLEMS ============ -->
   <section class="section">
     <div class="shell">
-      <div class="feature-cards">
-        <article class="feature-card">
-          <div class="feature-card__image">
-            <div class="img-slot">
-              <img src="assets/talent-equity.jpg" alt="Talent equity planning">
-            </div>
-          </div>
-          <div class="feature-card__body">
-            <div class="feature-card__eyebrow">FROM THE DESK &middot; TALENT EQUITY</div>
-            <h3 class="feature-card__title">Your best manager can't afford to buy in. Design it so she can.</h3>
-            <p>Giving key people equity sounds simple until the share price is real. How a defensible valuation, a fair entry price, and the right structure turn the offer into something they can actually accept.</p>
-            <a href="articles/article-talent-equity-affordable.html" class="feature-card__link">Read the article</a>
-          </div>
-        </article>
-
-        <article class="feature-card feature-card--dark">
-          <div class="feature-card__body" style="padding: var(--space-7) var(--space-6);">
-            <div class="feature-card__eyebrow" style="color: var(--invv-gold-400);">QUARTERLY BRIEF</div>
-            <h3 class="feature-card__title">Stay current with what we're seeing across SME equity mandates.</h3>
-            <p>One email, four times a year. Patterns from the desk, regulatory shifts, and the one thing our partners would tell every founder we work with.</p>
-            <a href="news.html" class="feature-card__link">Subscribe to our brief</a>
-          </div>
-        </article>
+      <div class="section-header section-header--center">
+        <h2 class="section-title">Have you run into problems like these?</h2>
+      </div>
+      <div class="problems">
+        <div class="problem"><div class="problem__icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M8 21h8M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></div><h3>A 50:50 split</h3><p>You now want different directions. Whose call is it?</p></div>
+        <div class="problem"><div class="problem__icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Shares promised verbally</h3><p>Percentages recorded on WhatsApp. No shareholders’ agreement.</p></div>
+        <div class="problem"><div class="problem__icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 11l2 2 4-4"/></svg></div><h3>Keeping your key talent</h3><p>Not sure how to give them shares?</p></div>
+        <div class="problem"><div class="problem__icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div><h3>An investor wants in</h3><p>How to split the shares, how much they put in, and what yearly return they get.</p></div>
+        <div class="problem"><div class="problem__icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/></svg></div><h3>An agreement copied from a template</h3><p>Only general clauses, and no proper exit mechanism.</p></div>
+        <div class="problem"><div class="problem__icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg></div><h3>Starting an internal venture</h3><p>You want key people to buy into a new outlet. How should you give them shares?</p></div>
+      </div>
+      <div class="cta-strip">
+        <p>If even one applies, it is worth a conversation.</p>
+        <a href="contact.html" class="btn btn--gold">Book a Discovery Call <span class="arrow">→</span></a>
       </div>
     </div>
   </section>
 
-  <!-- ============ WHO WE ARE ============ -->
-  <section class="section section--grey">
+  <!-- ============ OUR APPROACH ============ -->
+  <section class="section section--flush">
     <div class="shell">
-      <div class="who">
-        <div class="who__image">
-          <div class="img-slot">
-            <img src="assets/alvin.png" alt="Alvin Potraits">
-          </div>
+      <div class="approach">
+        <div class="section-header section-header--center">
+          <div class="eyebrow on-dark">Our Approach</div>
+          <h2 class="section-title">Shares are the <span class="gold">least important</span> part.</h2>
+          <p class="section-lede">Most owners only negotiate percentages. Yet many problems can be solved without touching a single share.</p>
         </div>
-        <div class="who__body">
-          <div class="eyebrow">Who We Are</div>
-          <h2 class="section-title">Eighteen years advising established businesses, SMEs, and startups.</h2>
-          <div class="who__copy">
-            <p>
-              Since 2007, Invictus and its affiliates have supported numerous clients in meeting statutory requirements while fostering <strong>sustainable business growth</strong>. We provide highly tailored, feasible solutions to address each client's needs and objectives. Recognising the market's demand for credible and reliable management consultants, Invictus leverages years of knowledge and in-depth experience to offer expert business consulting advice to <strong>established businesses, SMEs, and startups</strong>.
-            </p>
-            <p>
-              Over the years, Invictus has specialised in <strong>assurance consultancy</strong> — business transformation, financial advisory with process review and risk support, commercial and financial due diligence, and market research.
-            </p>
-            <a class="btn btn--primary" href="team.html" style="align-self: flex-start; margin-top: var(--space-3);">Meet our partners <span class="arrow">›</span></a>
-          </div>
+        <div class="approach__grid">
+          <div class="approach__item approach__item--off"><div class="approach__icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div><h3>Shares</h3><p>The percentage each person holds. Only a starting point.</p></div>
+          <div class="approach__item"><div class="approach__icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg></div><h3>Control</h3><p>Who decides: board seats, signatories, Reserved Matters.</p></div>
+          <div class="approach__item"><div class="approach__icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M10.5 20V5M16 20v-7M21.5 20H2.5"/></svg></div><h3>Profit</h3><p>How money is split: capped, preferred or by contribution.</p></div>
+          <div class="approach__item"><div class="approach__icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Entry &amp; exit</h3><p>Options, vesting and the buy-back price.</p></div>
         </div>
       </div>
     </div>
@@ -121,7 +140,7 @@
   <!-- ============ FIVE PILLARS — card grid ============ -->
   <section class="section">
     <div class="shell">
-      <div class="section-header">
+      <div class="section-header section-header--center">
         <div class="eyebrow">What We Do</div>
         <h2 class="section-title">Five pillars of equity planning. One thesis: equity, well-structured, compounds.</h2>
         <p class="section-lede">
@@ -133,7 +152,7 @@
         <a class="pillar-card" href="services.html#type-a">
           <div class="pillar-card__image">
             <div class="img-slot">
-              <img src="assets/founder.jpg" alt="Type A">
+              <img src="assets/web/founder-1280.webp" srcset="assets/web/founder-640.webp 640w, assets/web/founder-1280.webp 1280w, assets/web/founder-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 400px" width="1280" height="853" alt="Four co-founders at a meeting table" loading="lazy" decoding="async">
             </div>
           </div>
           <div class="pillar-card__body">
@@ -148,7 +167,7 @@
         <a class="pillar-card" href="services.html#type-b">
           <div class="pillar-card__image">
             <div class="img-slot">
-              <img src="assets/investment.jpg" alt="Type B">
+              <img src="assets/web/investment-1280.webp" srcset="assets/web/investment-640.webp 640w, assets/web/investment-1280.webp 1280w, assets/web/investment-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 400px" width="1280" height="717" alt="Rising stacks of gold coins" loading="lazy" decoding="async">
             </div>
           </div>
           <div class="pillar-card__body">
@@ -163,7 +182,7 @@
         <a class="pillar-card" href="services.html#type-c">
           <div class="pillar-card__image">
             <div class="img-slot">
-              <img src="assets/talent.jpg" alt="Type C">
+              <img src="assets/web/talent-1280.webp" srcset="assets/web/talent-640.webp 640w, assets/web/talent-1280.webp 1280w, assets/web/talent-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 400px" width="1280" height="853" alt="Team working together around a table" loading="lazy" decoding="async">
             </div>
           </div>
           <div class="pillar-card__body">
@@ -178,7 +197,7 @@
         <a class="pillar-card" href="services.html#type-d">
           <div class="pillar-card__image">
             <div class="img-slot">
-              <img src="assets/ESOS.jpg" alt="Type D">
+              <img src="assets/web/esos-1280.webp" srcset="assets/web/esos-640.webp 640w, assets/web/esos-1280.webp 1280w, assets/web/esos-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 400px" width="1280" height="853" alt="Colleagues shaking hands over financial charts" loading="lazy" decoding="async">
             </div>
           </div>
           <div class="pillar-card__body">
@@ -193,7 +212,7 @@
         <a class="pillar-card" href="services.html#type-e">
           <div class="pillar-card__image">
             <div class="img-slot">
-              <img src="assets/family-business.jpg" alt="Type E">
+              <img src="assets/web/family-business-1280.webp" srcset="assets/web/family-business-640.webp 640w, assets/web/family-business-1280.webp 1280w, assets/web/family-business-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 400px" width="1280" height="853" alt="Two generations signing a document together" loading="lazy" decoding="async">
             </div>
           </div>
           <div class="pillar-card__body">
@@ -217,33 +236,49 @@
     </div>
   </section>
 
-  <!-- ============ CREDENTIALS / STATS ============ -->
+  <!-- ============ WHO WE ARE ============ -->
   <section class="section section--grey">
     <div class="shell">
-      <div class="section-header">
-        <div class="eyebrow">By the Numbers</div>
-        <h2 class="section-title">A small firm, focused on one discipline.</h2>
+      <div class="who">
+        <div class="who__image">
+          <div class="img-slot">
+            <img src="assets/web/alvin-1280.webp" srcset="assets/web/alvin-640.webp 640w, assets/web/alvin-1280.webp 1280w" sizes="(max-width: 1024px) 100vw, 640px" width="1280" height="1922" alt="Alvin Tan, founder of Invictus Venture" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="who__body">
+          <div class="eyebrow">Who We Are</div>
+          <h2 class="section-title">Eighteen years advising established businesses, SMEs, and startups.</h2>
+          <div class="who__copy">
+            <p>
+              Since 2007, Invictus and its affiliates have supported numerous clients in meeting statutory requirements while fostering <strong>sustainable business growth</strong>. We provide highly tailored, feasible solutions to address each client's needs and objectives. Recognising the market's demand for credible and reliable management consultants, Invictus leverages years of knowledge and in-depth experience to offer expert business consulting advice to <strong>established businesses, SMEs, and startups</strong>.
+            </p>
+            <p>
+              Over the years, Invictus has specialised in <strong>assurance consultancy</strong> — business transformation, financial advisory with process review and risk support, commercial and financial due diligence, and market research.
+            </p>
+            <a class="btn btn--primary" href="team.html" style="align-self: flex-start; margin-top: var(--space-3);">Meet our partners <span class="arrow">→</span></a>
+          </div>
+        </div>
       </div>
-      <div class="stats">
-        <div class="stat">
-          <div class="stat__value">18+</div>
-          <div class="stat__label">Years of practice</div>
-          <div class="stat__sub">Founded in Kuala Lumpur, 2007</div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIAL ============ -->
+  <section class="section">
+    <div class="shell">
+      <div class="testimonial">
+        <div class="testimonial__image">
+          <div class="img-slot">
+            <img src="assets/web/testimonial-1280.webp" srcset="assets/web/testimonial-640.webp 640w, assets/web/testimonial-1280.webp 1280w, assets/web/testimonial-1920.webp 1920w" sizes="(max-width: 1024px) 100vw, 640px" width="1280" height="854" alt="Smiling business owner seated at a desk" loading="lazy" decoding="async">
+          </div>
         </div>
-        <div class="stat">
-          <div class="stat__value">100%</div>
-          <div class="stat__label">Partner-led engagements</div>
-          <div class="stat__sub">No associate handovers</div>
-        </div>
-        <div class="stat">
-          <div class="stat__value">5</div>
-          <div class="stat__label">Equity-planning pillars</div>
-          <div class="stat__sub">Co-Founder · Investor · Talent · ESOS · Family</div>
-        </div>
-        <div class="stat">
-          <div class="stat__value">3</div>
-          <div class="stat__label">Industries we serve most</div>
-          <div class="stat__sub">F&amp;B · Retail · Manufacturing — and more</div>
+        <div class="testimonial__body">
+          <div class="eyebrow">Client Voice</div>
+          <p class="testimonial__quote">
+            Invictus did not hand us a template. They sat with three generations of our family for nine months and built a transition our auditors, our bank, and our children all accepted. That is rare work.
+          </p>
+          <div class="testimonial__attr">
+            <div class="testimonial__attr-role">GROUP CHAIRMAN · F&amp;B HOLDINGS (KLANG VALLEY)</div>
+          </div>
         </div>
       </div>
     </div>
@@ -268,24 +303,32 @@
   </section>
   -->
 
-  <!-- ============ TESTIMONIAL ============ -->
-  <section class="section section--grey">
+  <!-- ============ TWO FEATURE CARDS — BlackRock style ============ -->
+  <section class="section">
     <div class="shell">
-      <div class="testimonial">
-        <div class="testimonial__image">
-          <div class="img-slot">
-            <img src="assets/testimonial.jpg" alt="Testimonial Potraits">
+      <div class="feature-cards">
+        <article class="feature-card">
+          <div class="feature-card__image">
+            <div class="img-slot">
+              <img src="assets/web/talent-equity-1280.webp" srcset="assets/web/talent-equity-640.webp 640w, assets/web/talent-equity-1280.webp 1280w, assets/web/talent-equity-1920.webp 1920w" sizes="(max-width: 1024px) 100vw, 640px" width="1280" height="522" alt="Three team members giving a thumbs up" loading="lazy" decoding="async">
+            </div>
           </div>
-        </div>
-        <div class="testimonial__body">
-          <div class="eyebrow">Client Voice</div>
-          <p class="testimonial__quote">
-            Invictus did not hand us a template. They sat with three generations of our family for nine months and built a transition our auditors, our bank, and our children all accepted. That is rare work.
-          </p>
-          <div class="testimonial__attr">
-            <div class="testimonial__attr-role">GROUP CHAIRMAN · F&amp;B HOLDINGS (KLANG VALLEY)</div>
+          <div class="feature-card__body">
+            <div class="feature-card__eyebrow">FROM THE DESK &middot; TALENT EQUITY</div>
+            <h3 class="feature-card__title">Your best manager can't afford to buy in. Design it so she can.</h3>
+            <p>Giving key people equity sounds simple until the share price is real. How a defensible valuation, a fair entry price, and the right structure turn the offer into something they can actually accept.</p>
+            <a href="articles/article-talent-equity-affordable.html" class="feature-card__link">Read the article</a>
           </div>
-        </div>
+        </article>
+
+        <article class="feature-card feature-card--dark">
+          <div class="feature-card__body" style="padding: var(--space-7) var(--space-6);">
+            <div class="feature-card__eyebrow" style="color: var(--invv-gold-400);">QUARTERLY BRIEF</div>
+            <h3 class="feature-card__title">Stay current with what we're seeing across SME equity mandates.</h3>
+            <p>One email, four times a year. Patterns from the desk, regulatory shifts, and the one thing our partners would tell every founder we work with.</p>
+            <a href="news.html" class="feature-card__link">Subscribe to our brief</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -300,7 +343,7 @@
           <p class="cta-band__sub">All discovery briefs are partner-read and treated as Private &amp; Confidential from receipt.</p>
         </div>
         <div class="cta-band__actions">
-          <a href="contact.html" class="btn btn--gold lg">Book Discovery Call <span class="arrow">›</span></a>
+          <a href="contact.html" class="btn btn--gold lg">Book Discovery Call <span class="arrow">→</span></a>
         </div>
       </div>
     </div>
@@ -312,7 +355,7 @@
       <div class="footer__inner">
         <div>
           <div class="footer__brand">
-            <img src="assets/invictus-logo-white.png" alt="Invictus Venture">
+            <img src="assets/web/invictus-logo-white.webp" alt="Invictus Venture" width="480" height="169" loading="lazy">
           </div>
           <p class="footer__tag">Make every business a high-value worth.</p>
         </div>
@@ -347,6 +390,13 @@
       </div>
     </div>
   </footer>
+
+  <div class="sticky-cta">
+    <div class="shell sticky-cta__inner">
+      <p>30-minute discovery call, no fee</p>
+      <a href="contact.html" class="btn btn--gold sm">Book Now <span class="arrow">→</span></a>
+    </div>
+  </div>
 
 </body>
 </html>

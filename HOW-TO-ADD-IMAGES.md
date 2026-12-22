@@ -21,6 +21,23 @@ The CSS will automatically:
 - Sit on top of the placeholder label (which then disappears visually)
 - Keep all spacing and aspect ratios intact
 
+## Keep the site fast: always use the small copies
+
+Never link a camera or stock original directly; they are 5-25 MB each. Instead:
+
+1. Put the original in `assets/`.
+2. Run `python tools/optimize-images.py`. It writes small copies to `assets/web/`.
+3. Link the small copies, with `loading="lazy"` for anything below the top banner:
+
+```html
+<img src="assets/web/your-photo-1280.webp"
+     srcset="assets/web/your-photo-640.webp 640w, assets/web/your-photo-1280.webp 1280w"
+     sizes="(max-width: 900px) 100vw, 400px"
+     alt="Description" loading="lazy" decoding="async">
+```
+
+On the team page, replace the `<span class="monogram">` initial with the portrait.
+
 ## Image dimensions suggested
 
 Each placeholder shows the suggested dimensions (e.g. "1200 × 800"). These are guides — the slots are responsive and will adapt to any image, but using the suggested aspect ratios will give the best results.

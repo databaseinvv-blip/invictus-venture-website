@@ -1,11 +1,11 @@
 @charset "UTF-8";
 /* ============================================================
    INVICTUS VENTURE — SITE STYLES
-   BlackRock-style: solid sans, institutional grid, image-forward
+   Matches the ads landing page: navy, gold, warm paper
    ============================================================ */
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 body {
   font-family: var(--font-base);
   font-size: var(--fs-base);
@@ -17,8 +17,11 @@ body {
   font-weight: 400;
 }
 a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--invv-gold-500); outline-offset: 2px; }
 button { font-family: inherit; cursor: pointer; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
+.gold { color: var(--invv-gold-500); }
+h1, h2, h3 { text-wrap: balance; }
 
 /* ---------- Layout primitives ---------- */
 .shell {
@@ -34,6 +37,7 @@ img { display: block; max-width: 100%; }
 .section {
   padding: var(--space-9) 0;
 }
+.section--flush { padding-top: 0; }
 .section--tight { padding: var(--space-8) 0; }
 .section--grey { background: var(--invv-paper-2); }
 .section--dark {
@@ -43,9 +47,9 @@ img { display: block; max-width: 100%; }
 
 /* ---------- Typography utility ---------- */
 .eyebrow {
-  font-family: var(--font-base);
+  font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
   color: var(--invv-accent);
@@ -69,7 +73,7 @@ img { display: block; max-width: 100%; }
   color: var(--invv-mute);
   line-height: 1.65;
   max-width: 720px;
-  margin-top: var(--space-5);
+  margin-top: 0;
   font-weight: 400;
 }
 .section--dark .section-lede { color: rgba(255,255,255,0.78); }
@@ -78,29 +82,32 @@ img { display: block; max-width: 100%; }
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  margin-bottom: var(--space-8);
-  max-width: 920px;
+  margin-bottom: 32px;
+  max-width: 760px;
 }
+.section-header--center { margin-left: auto; margin-right: auto; align-items: center; text-align: center; }
 
-/* ---------- Buttons — BlackRock style ---------- */
+/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 16px 28px;
-  font-family: var(--font-base);
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 0;
-  text-transform: none;
+  padding: 14px 26px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
   border: 1.5px solid transparent;
   transition: all var(--dur-base) var(--ease-out);
   cursor: pointer;
   color: var(--invv-navy-900);
-  background: white;
+  background: #fff;
 }
-.btn.lg { padding: 18px 32px; font-size: 16px; }
-.btn.sm { padding: 10px 18px; font-size: 13px; }
+.btn.lg { padding: 17px 30px; font-size: 15px; }
+.btn.sm { padding: 11px 18px; font-size: 12px; }
 .btn--primary {
   background: var(--invv-navy-900);
   color: white;
@@ -118,6 +125,8 @@ img { display: block; max-width: 100%; }
 .btn--gold:hover {
   background: var(--invv-gold-600);
   border-color: var(--invv-gold-600);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-2px);
 }
 .btn--ghost {
   background: transparent;
@@ -128,15 +137,15 @@ img { display: block; max-width: 100%; }
 .btn--ghost-inverse {
   background: transparent;
   color: white;
-  border-color: white;
+  border-color: rgba(255,255,255,0.5);
 }
 .btn--ghost-inverse:hover {
-  background: white;
+  background: #fff;
   color: var(--invv-navy-900);
 }
-/* BlackRock-style "read more" link button — white bg, gold arrow icon */
+/* "read more" link button — white bg, gold arrow icon */
 .btn--link {
-  background: white;
+  background: #fff;
   color: var(--invv-navy-900);
   border: none;
   padding: 14px 22px 14px 14px;
@@ -144,7 +153,7 @@ img { display: block; max-width: 100%; }
   position: relative;
 }
 .btn--link::before {
-  content: "›";
+  content: "→";
   font-weight: 400;
   font-size: 22px;
   color: var(--invv-accent);
@@ -181,9 +190,9 @@ img { display: block; max-width: 100%; }
   pointer-events: none;
 }
 .img-slot__label {
-  font-family: var(--font-base);
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--invv-mute-2);
@@ -215,38 +224,15 @@ img { display: block; max-width: 100%; }
   z-index: 2;
 }
 
-/* ---------- Top bar — BlackRock thin grey bar ---------- */
-.topbar {
-  background: var(--invv-paper-2);
-  padding: 10px 0;
-  font-size: 13px;
-  color: var(--invv-mute);
-  font-weight: 500;
-}
-.topbar__inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-5);
-}
-.topbar__left { display: flex; gap: var(--space-5); }
-.topbar a {
-  color: var(--invv-mute);
-  transition: color var(--dur-fast) var(--ease-out);
-}
-.topbar a:hover { color: var(--invv-navy-900); }
-.topbar a.active { color: var(--invv-navy-900); font-weight: 700; }
-
 /* ---------- Header — BlackRock white bar ---------- */
 .header {
-  background: white;
-  border-bottom: 1px solid var(--invv-line);
+  background: var(--invv-navy-900);
   position: sticky;
   top: 0;
   z-index: 50;
 }
 .header__inner {
-  height: 82px;
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -258,7 +244,7 @@ img { display: block; max-width: 100%; }
   gap: 10px;
 }
 .header__brand img {
-  height: 48px;
+  height: 44px;
   width: auto;
   display: block;
 }
@@ -272,141 +258,161 @@ img { display: block; max-width: 100%; }
   font-family: var(--font-base);
   font-size: 15px;
   font-weight: 600;
-  color: var(--invv-navy-800);
+  color: rgba(255,255,255,0.82);
   padding: 8px 0;
   position: relative;
   transition: color var(--dur-fast) var(--ease-out);
 }
-.header__nav a:hover { color: var(--invv-navy-900); }
+.header__nav a:hover, .header__nav a.active { color: var(--invv-gold-500); }
 .header__nav a.active::after {
   content: "";
   position: absolute;
   bottom: -2px; left: 0; right: 0;
-  height: 3px;
-  background: var(--invv-navy-900);
+  height: 2px;
+  background: var(--invv-gold-500);
 }
 
-/* ---------- HERO — BlackRock style with image on right ---------- */
-.hero {
+/* ---------- HERO — photo under a navy overlay, action card on the right ---------- */
+.hero, .page-hero {
   background: var(--invv-navy-900);
   color: white;
   position: relative;
   overflow: hidden;
 }
+.hero__image, .page-hero__image { position: absolute; inset: 0; }
+.hero__image .img-slot, .page-hero__image .img-slot { width: 100%; height: 100%; }
+.hero__image::after, .page-hero__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: rgba(20, 21, 46, 0.84);
+}
+.hero__inner, .page-hero__content { position: relative; z-index: 4; }
 .hero__inner {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  min-height: 600px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 48px;
+  align-items: center;
+  padding-top: clamp(36px, 5vw, 64px);
+  padding-bottom: clamp(120px, 12vw, 160px);
 }
-.hero__content {
-  padding: var(--space-8) var(--space-7) var(--space-8) 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  max-width: 720px;
-}
-.hero__eyebrow {
+.hero__content { display: flex; flex-direction: column; gap: 22px; }
+.chip {
+  display: inline-flex;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  font-weight: 800;
-  letter-spacing: 0.15em;
+  font-weight: 500;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--invv-gold-400);
-  margin-bottom: var(--space-5);
+  background: var(--invv-gold-100);
+  color: #8A5605;
 }
 .hero__title {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(36px, 5vw, var(--fs-hero));
-  line-height: 1.05;
-  letter-spacing: var(--tracking-tight);
-  color: white;
-  margin-bottom: var(--space-5);
+  font-weight: 900;
+  font-size: clamp(32px, 4.2vw, 50px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
-.hero__lede {
-  font-family: var(--font-body);
-  font-size: var(--fs-md);
-  color: rgba(255,255,255,0.85);
-  line-height: 1.6;
-  font-weight: 400;
+.hero__lede, .page-hero__lead {
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.7;
+  color: rgba(255,255,255,0.88);
   max-width: 580px;
-  margin-bottom: var(--space-6);
 }
 .hero__lede strong { color: white; font-weight: 700; }
 .hero__ctas { display: flex; gap: var(--space-3); flex-wrap: wrap; }
-.hero__image {
-  position: relative;
-  min-height: 600px;
-}
-.hero__image .img-slot { width: 100%; height: 100%; }
-.hero__caption {
-  position: absolute;
-  bottom: var(--space-4);
-  right: var(--space-5);
-  font-size: 11px;
-  font-weight: 500;
-  color: rgba(255,255,255,0.7);
-  z-index: 3;
-  text-align: right;
-  letter-spacing: 0.04em;
-  background: rgba(20, 21, 46, 0.5);
-  padding: 4px 10px;
-}
 
-/* ---------- Page hero (sub-pages) — solid dark with image ---------- */
-.page-hero {
-  background: var(--invv-navy-900);
-  color: white;
-  position: relative;
+.hero-card {
+  background: #fff;
+  color: var(--invv-ink);
+  border-top: 4px solid var(--invv-gold-500);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-hover);
 }
-.page-hero__inner {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  min-height: 380px;
-  align-items: stretch;
+.hero-card__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 23px;
+  line-height: 1.3;
+  margin-bottom: 16px;
 }
-.page-hero__content {
-  padding: var(--space-8) var(--space-7) var(--space-8) 0;
+.hero-card__opt {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.page-hero__crumb {
-  font-size: 13px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--invv-line);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
   font-weight: 600;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+.hero-card__opt span { color: var(--invv-gold-700); }
+.hero-card__opt:hover, .hero-card__opt:focus-visible { border-color: var(--invv-gold-500); background: var(--invv-gold-100); }
+.hero-card__note { font-size: 13px; color: var(--invv-mute); }
+
+/* ---------- Page hero (sub-pages) ---------- */
+.page-hero__inner { padding-top: clamp(48px, 7vw, 92px); padding-bottom: clamp(48px, 7vw, 92px); }
+.page-hero__content { max-width: 760px; }
+.page-hero__crumb {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--invv-gold-400);
   margin-bottom: var(--space-4);
-  letter-spacing: 0.02em;
 }
 .page-hero__crumb span { color: rgba(255,255,255,0.4); margin: 0 8px; }
 .page-hero__title {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(36px, 4.5vw, 60px);
-  line-height: 1.05;
-  letter-spacing: var(--tracking-tight);
-  color: white;
-  margin-bottom: var(--space-5);
+  font-weight: 900;
+  font-size: clamp(34px, 5vw, 56px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
 }
-.page-hero__lead {
-  font-family: var(--font-body);
-  font-size: var(--fs-md);
-  color: rgba(255,255,255,0.85);
-  line-height: 1.6;
-  max-width: 560px;
-  font-weight: 400;
-}
-.page-hero__image { min-height: 380px; position: relative; }
-.page-hero__image .img-slot { width: 100%; height: 100%; }
 
-/* ---------- Feature cards — BlackRock style ---------- */
+/* ---------- Surfaces — shared rounded corners ---------- */
+.feature-card, .pillar-card, .pillar-index__item, .process__step, .partner-card,
+.news-feature, .news-card, .contact-card, .office-single, .proof__card, .problem {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.stat, .service-deep__image, .keyfig, .article-byline { border-radius: var(--radius-md); overflow: hidden; }
+.who__image, .testimonial__image { border-radius: var(--radius-lg); overflow: hidden; }
+.cred, .partner-card__badge { border-radius: var(--radius-pill); }
+.form__field input, .form__field select, .form__field textarea, .article-byline__avatar { border-radius: var(--radius-sm); }
+
+/* ---------- Sticky booking bar ---------- */
+.sticky-cta {
+  position: sticky;
+  bottom: 0;
+  z-index: 40;
+  background: var(--invv-navy-900);
+  border-top: 2px solid var(--invv-gold-500);
+  padding: 12px 0;
+}
+.sticky-cta__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sticky-cta p { color: #fff; font-weight: 600; font-size: 15px; line-height: 1.35; }
+.sticky-cta .btn { flex: none; }
+
+/* ---------- Feature cards ---------- */
 .feature-cards {
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: var(--space-5);
 }
 .feature-card {
-  background: white;
+  background: #fff;
   padding: 0;
   border: 1px solid var(--invv-line);
   display: flex;
@@ -430,8 +436,9 @@ img { display: block; max-width: 100%; }
   flex: 1;
 }
 .feature-card__eyebrow {
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--invv-accent);
@@ -460,7 +467,7 @@ img { display: block; max-width: 100%; }
   gap: 8px;
 }
 .feature-card__link::before {
-  content: "›";
+  content: "→";
   color: var(--invv-accent);
   font-size: 20px;
   line-height: 1;
@@ -477,19 +484,16 @@ img { display: block; max-width: 100%; }
 .feature-card--dark .feature-card__body p { color: rgba(255,255,255,0.8); }
 .feature-card--dark .feature-card__link { color: white; }
 
-/* ---------- Stat cards — BlackRock style ---------- */
+/* ---------- Stat cards ---------- */
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: var(--space-5);
 }
 .stat {
-  background: white;
+  background: #fff;
   padding: var(--space-6);
-  border-top: 4px solid var(--invv-gold-500);
-  border-left: 1px solid var(--invv-line);
-  border-right: 1px solid var(--invv-line);
-  border-bottom: 1px solid var(--invv-line);
+  border: 1px solid var(--invv-line);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -497,7 +501,7 @@ img { display: block; max-width: 100%; }
 .stat__value {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 56px;
+  font-size: clamp(40px, 4.4vw, 52px);
   line-height: 1;
   letter-spacing: var(--tracking-tight);
   color: var(--invv-navy-900);
@@ -517,7 +521,14 @@ img { display: block; max-width: 100%; }
   font-weight: 500;
 }
 
-/* ---------- Form — BlackRock style ---------- */
+.stat:nth-child(1) { background: var(--invv-gold-500); border-color: var(--invv-gold-500); }
+.stat:nth-child(1) .stat__sub { color: var(--invv-navy-900); }
+.stat:nth-child(2) { background: var(--invv-navy-900); border-color: var(--invv-navy-900); }
+.stat:nth-child(2) .stat__value { color: var(--invv-gold-500); }
+.stat:nth-child(2) .stat__label { color: #fff; }
+.stat:nth-child(2) .stat__sub { color: rgba(255,255,255,0.78); }
+
+/* ---------- Form ---------- */
 .form {
   display: flex;
   flex-direction: column;
@@ -547,7 +558,7 @@ img { display: block; max-width: 100%; }
   font-family: var(--font-base);
   font-size: 15px;
   color: var(--invv-ink);
-  background: white;
+  background: #fff;
   border: 1.5px solid var(--invv-line);
   transition: border-color var(--dur-fast) var(--ease-out);
   outline: none;
@@ -558,7 +569,8 @@ img { display: block; max-width: 100%; }
 .form__field input:focus,
 .form__field select:focus,
 .form__field textarea:focus {
-  border-color: var(--invv-navy-900);
+  border-color: var(--invv-gold-500);
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.2);
 }
 .form__field textarea { resize: vertical; min-height: 110px; }
 .form__submit { align-self: flex-start; margin-top: var(--space-3); }
@@ -576,8 +588,9 @@ img { display: block; max-width: 100%; }
 }
 .form__success p { color: var(--invv-mute); font-size: var(--fs-sm); }
 .form__note {
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--invv-mute);
@@ -585,9 +598,9 @@ img { display: block; max-width: 100%; }
 }
 .form__note strong { color: var(--invv-accent); font-weight: 700; }
 
-/* ---------- Footer — clean dark, BlackRock style ---------- */
+/* ---------- Footer — clean dark ---------- */
 .footer {
-  background: var(--invv-navy-900);
+  background: var(--invv-navy-800);
   color: rgba(255,255,255,0.7);
   padding: var(--space-8) 0 var(--space-6);
 }
@@ -606,9 +619,6 @@ img { display: block; max-width: 100%; }
   height: 60px;
   width: auto;
   display: block;
-  /* The logo has dark navy text & circle; on dark footer we invert just the navy to white
-     while preserving the gold building shapes */
-  opacity: 1;
 }
 .footer__tag {
   font-family: var(--font-base);
@@ -619,9 +629,9 @@ img { display: block; max-width: 100%; }
   line-height: 1.5;
 }
 .footer__col h4 {
-  font-family: var(--font-base);
+  font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: white;
@@ -647,27 +657,25 @@ img { display: block; max-width: 100%; }
   align-items: center;
   font-size: 12px;
   font-weight: 500;
-  color: rgba(255,255,255,0.45);
+  color: rgba(255,255,255,0.7);
   flex-wrap: wrap;
   gap: var(--space-3);
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
-  .hero__inner { grid-template-columns: 1fr; }
-  .hero__content { padding: var(--space-7) 0; }
-  .hero__image { min-height: 400px; }
-  .page-hero__inner { grid-template-columns: 1fr; }
-  .page-hero__content { padding: var(--space-7) 0; }
-  .page-hero__image { min-height: 300px; }
+  .hero__inner { grid-template-columns: minmax(0, 1fr); }
+  .hero-card { max-width: 520px; }
   .feature-cards { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .footer__inner { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 720px) {
-  .topbar { display: none; }
-  .header__nav { gap: var(--space-4); }
-  .header__cta { display: none; }
+  .header__inner { height: auto; flex-wrap: wrap; gap: 4px 16px; padding-top: 12px; padding-bottom: 6px; }
+  .header__brand img { height: 38px; }
+  .header__nav { order: 3; flex: 1 0 100%; justify-content: space-between; gap: 8px; }
+  .header__nav a { font-size: 14px; }
+  .hero-card { padding: 22px 18px; }
   .stats { grid-template-columns: 1fr; }
   .form__row { grid-template-columns: 1fr; }
   .footer__inner { grid-template-columns: 1fr; gap: var(--space-5); }

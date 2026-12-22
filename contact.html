@@ -4,24 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Contact — Invictus Venture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Montserrat:ital,wght@0,700;0,800;0,900;1,500&amp;display=swap">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
 
-  <div class="topbar"><div class="shell topbar__inner">
-    <div class="topbar__left">
-      <a href="index.html">Invictus Venture</a>
-      <a href="services.html">Services</a>
-      <a href="team.html">Our Firm</a>
-    </div>
-    <div><a href="contact.html" class="active">Local offices ›</a></div>
-  </div></div>
-
   <header class="header">
     <div class="shell header__inner">
-      <a class="header__brand" href="index.html"><img src="assets/invictus-logo.png" alt="Invictus Venture"></a>
+      <a class="header__brand" href="index.html"><img src="assets/web/invictus-logo-white.webp" alt="Invictus Venture" width="480" height="169"></a>
       <nav class="header__nav">
         <a href="index.html">Home</a>
         <a href="services.html">Our Service</a>
@@ -29,7 +23,7 @@
         <a href="news.html">News</a>
         <a href="contact.html" class="active">Contact</a>
       </nav>
-      <a href="contact.html" class="btn btn--ghost sm header__cta">Get Valuated</a>
+      <a href="contact.html" class="btn btn--gold sm header__cta">Book Now</a>
     </div>
   </header>
 
@@ -45,7 +39,7 @@
       </div>
       <div class="page-hero__image">
         <div class="img-slot dark">
-          <img src="assets/contact-hero.jpg" alt="contact Hero Image">
+          <img src="assets/web/contact-hero-1280.webp" srcset="assets/web/contact-hero-640.webp 640w, assets/web/contact-hero-1280.webp 1280w, assets/web/contact-hero-1920.webp 1920w" sizes="100vw" width="1280" height="854" alt="" fetchpriority="high">
         </div>
       </div>
     </div>
@@ -91,12 +85,12 @@
         </div> 
       
 
-        <div class="contact-card">
+        <div class="contact-card" id="brief">
           <div class="eyebrow">Discovery Brief</div>
           <h2 class="contact-card__title">Tell us what you're solving.</h2>
           <p class="contact-card__lede">A few sentences is enough. We'll come back with questions.</p>
 
-          <form class="form" onsubmit="event.preventDefault(); this.style.display='none'; document.getElementById('c-success').style.display='block';">
+          <form class="form" id="c-form">
             <div class="form__row">
               <div class="form__field"><label for="c-name">Your Name</label><input id="c-name" type="text" placeholder="Full name" required></div>
               <div class="form__field"><label for="c-role">Your Role</label><input id="c-role" type="text" placeholder="e.g. Founder, CFO, Family Principal" required></div>
@@ -126,13 +120,15 @@
               <option>Triggered by a specific event (round, sale, succession)</option>
             </select></div>
             <div class="form__field"><label for="c-note">Brief context</label><textarea id="c-note" placeholder="Stage of business, what triggered the inquiry, what good looks like for you…"></textarea></div>
-            <button type="submit" class="btn btn--primary form__submit lg">Send Discovery Brief <span class="arrow">›</span></button>
+            <button type="submit" class="btn btn--primary form__submit lg">Send via WhatsApp <span class="arrow">→</span></button>
             <p class="form__note">◆ <strong>PRIVATE &amp; CONFIDENTIAL</strong> from receipt</p>
           </form>
 
           <div id="c-success" class="form__success" style="display:none;">
-            <h4>Brief received.</h4>
-            <p>A partner will reach out within one business day with a proposed time for the discovery call. All materials are treated as Private &amp; Confidential from receipt.</p>
+            <h4>One last step: press send in WhatsApp.</h4>
+            <p>Your brief is written out in a WhatsApp message to us. It only reaches us once you press send. A partner will reply within one business day.</p>
+            <p style="margin-top: 12px;"><a id="c-wa" class="btn btn--gold" href="#" target="_blank" rel="noopener">Open WhatsApp <span class="arrow">→</span></a></p>
+            <p style="margin-top: 12px;"><button type="button" id="c-edit" style="background: none; border: 0; padding: 8px 0; text-decoration: underline; color: inherit;">Edit my details</button></p>
           </div>
         </div>
 
@@ -193,7 +189,7 @@
     <div class="shell">
       <div class="footer__inner">
         <div>
-          <div class="footer__brand"><img src="assets/invictus-logo-white.png" alt="Invictus Venture"></div>
+          <div class="footer__brand"><img src="assets/web/invictus-logo-white.webp" alt="Invictus Venture" width="480" height="169" loading="lazy"></div>
           <p class="footer__tag">Make every business a high-value worth.</p>
         </div>
         <div class="footer__col"><h4>Service</h4><ul>
@@ -222,5 +218,39 @@
     </div>
   </footer>
 
+  <script>
+    // Arriving from the homepage "What do you most want to solve?" card: preselect that topic.
+    (function () {
+      var i = 'abcde'.indexOf(new URLSearchParams(location.search).get('focus') || '-');
+      if (i > -1) document.getElementById('c-svc').selectedIndex = i;
+    })();
+
+    // The form opens WhatsApp with the brief filled in; the visitor presses send there.
+    (function () {
+      var WHATSAPP_NUMBER = '60129832376'; // country code first, digits only
+      var form = document.getElementById('c-form');
+      var success = document.getElementById('c-success');
+      var fields = [['Name', 'c-name'], ['Role', 'c-role'], ['Company', 'c-co'], ['Headcount', 'c-size'],
+        ['Email', 'c-email'], ['Phone', 'c-phone'], ['Exploring', 'c-svc'], ['Timing', 'c-when'], ['Context', 'c-note']];
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var lines = ['Hi Invictus Venture, I would like to book a discovery call.', ''];
+        fields.forEach(function (f) {
+          var value = document.getElementById(f[1]).value.trim();
+          if (value) lines.push(f[0] + ': ' + value);
+        });
+        var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+        document.getElementById('c-wa').href = url;
+        form.style.display = 'none';
+        success.style.display = 'block';
+        success.scrollIntoView({ block: 'center' });
+        window.open(url, '_blank', 'noopener');
+      });
+      document.getElementById('c-edit').addEventListener('click', function () {
+        success.style.display = 'none';
+        form.style.display = '';
+      });
+    })();
+  </script>
 </body>
 </html>
